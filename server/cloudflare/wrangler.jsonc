@@ -4,5 +4,8 @@
   "main": "src/index.mjs",
   "compatibility_date": "2026-12-06",
   "compatibility_flags": ["nodejs_compat"],
-  "workers_dev": true
+  "workers_dev": true,
+  "vars": {
+    "MCP_ALLOWED_HOSTNAME": "dating-dong-mcp.sebklay.workers.dev"
+  }
 }

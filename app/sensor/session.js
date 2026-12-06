@@ -89,7 +89,7 @@
       export: exportEnvelope || null
     }, null, 2);
     result.classList.add("visible");
-    state.textContent = "Die lokale Sensor-Auswertung wurde angezeigt.";
+    state.textContent = exportEnvelope ? "Lokale Auswertung angezeigt. Export-Objekt vorbereitet, noch nicht übertragen." : "Die lokale Sensor-Auswertung wurde angezeigt.";
     $("gameHint").textContent = "Deine Messung ist abgeschlossen. Danke fürs Ausprobieren!";
   }
 

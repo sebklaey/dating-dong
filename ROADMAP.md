@@ -1,29 +1,35 @@
 # Roadmap
 
+Dating Dong is implemented as an independent project. Its own MCP server, application logic, data model and deployment are built here. EDNA, Beyond Protocol and LMN are optional integrations through isolated adapters; their servers and runtime are not reused.
+
 This roadmap distinguishes planned work from implemented functionality. Nothing below should be treated as shipped until code and tests exist.
 
-## Phase 0 — Repository foundation
+## Phase 0 — Independent foundation
 - [x] Confirm public repository and default branch.
-- [x] Add initial architecture and privacy baselines.
+- [x] Add architecture and security/privacy baselines.
+- [x] Create an independent MCP server package in `server/`.
+- [x] Implement `dating.system.status` and `dating.system.capabilities`.
+- [x] Add initial unit tests for the server's pure tool functions.
 - [ ] Add contribution and local development instructions.
 
-## Phase 1 — Contract and integration audit
-- [ ] Inspect the current EDNA repository and identify real, callable interfaces.
-- [ ] Inspect Beyond Protocol identity, credential and revocation interfaces.
-- [ ] Inspect LMN MCP and storage interfaces.
-- [ ] Record exact API contracts, authentication requirements and limitations.
-- [ ] Define versioned TypeScript schemas and contract tests.
+## Phase 1 — Dating Dong core contracts
+- [ ] Define Dating Dong-owned versioned schemas for accounts, profiles, consent and sessions.
+- [ ] Define authentication, authorization, ownership and revocation rules.
+- [ ] Add contract tests and a local development environment.
+- [ ] Keep external integration interfaces behind adapter boundaries.
 
 ## Phase 2 — EDNA session proof of concept
-- [ ] Build a minimal HTTPS EDNA session page.
+- [ ] Inspect the EDNA client API and select the supported browser-side integration contract.
+- [ ] Build a Dating Dong-owned HTTPS EDNA session page and orchestration service.
 - [ ] Implement consent, cancel and local measurement lifecycle.
 - [ ] Implement short-lived session binding and replay protection.
 - [ ] Add tests proving raw signals are not sent to the backend.
+- [ ] Do not run or embed the EDNA MCP server.
 
-## Phase 3 — Dating Dong service foundation
-- [ ] Define authentication and user identity mapping.
-- [ ] Implement profile and consent services.
-- [ ] Add MCP tools with server-side authorization.
+## Phase 3 — Dating Dong services
+- [ ] Implement account authentication and identity mapping.
+- [ ] Implement profile and consent services with protected persistence.
+- [ ] Add Dating Dong-owned MCP tools with server-side authorization.
 - [ ] Add audit events that exclude sensitive content.
 
 ## Phase 4 — Discovery and connections
@@ -32,8 +38,10 @@ This roadmap distinguishes planned work from implemented functionality. Nothing 
 - [ ] Implement connection requests, acceptance, blocking and reporting.
 - [ ] Add abuse prevention and rate limits.
 
-## Phase 5 — Integration and validation
-- [ ] Integrate verified Beyond Protocol contracts.
-- [ ] Integrate LMN only for approved data classes.
+## Phase 5 — Optional integrations and validation
+- [ ] Implement an isolated EDNA adapter against verified client contracts.
+- [ ] Inspect and, if useful, implement a separate Beyond Protocol adapter.
+- [ ] Inspect and, if useful, implement a separate LMN adapter.
+- [ ] Ensure no shared runtime, credentials or databases.
 - [ ] Run privacy, security, performance and usability tests.
 - [ ] Validate EDNA independently before making validation claims.

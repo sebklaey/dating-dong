@@ -11,13 +11,22 @@ The current server deliberately exposes only `dating.system.status` and `dating.
 
 ## Deploy
 
-Requirements: a Cloudflare account with Workers enabled and Node.js 20+.
+Requirements: a Cloudflare account with Workers enabled.
 
-1. From this directory, install dependencies: `npm install`.
-2. Deploy once: `npm run deploy`.
-3. Cloudflare assigns a `*.workers.dev` hostname. Set the Worker variable `MCP_ALLOWED_HOSTNAME` to that exact hostname (without scheme or path) in the Cloudflare dashboard, or with Wrangler.
-4. Redeploy, then verify `https://YOUR-WORKER-HOSTNAME/health`.
-5. Connect an MCP client to `https://YOUR-WORKER-HOSTNAME/mcp` using Streamable HTTP.
+### Automated deployment from GitHub
+
+The repository workflow deploys this Worker whenever files under `server/cloudflare/` change. Add these two GitHub Actions repository secrets first:
+
+- `CLOUDFLARE_API_TOKEN` — a Cloudflare API token with permission to edit Workers.
+- `CLOUDFLARE_ACCOUNT_ID` — the Cloudflare account ID.
+
+After the first successful deployment, Cloudflare assigns a `*.workers.dev` hostname. In the Worker settings, add the variable `MCP_ALLOWED_HOSTNAME` with that exact hostname (without scheme or path). Until this is set, `/mcp` intentionally returns HTTP 503; `/health` remains available. After setting the variable, run the workflow again.
+
+Verify `https://YOUR-WORKER-HOSTNAME/health`, then connect an MCP client to `https://YOUR-WORKER-HOSTNAME/mcp` using Streamable HTTP.
+
+### Manual deployment
+
+From this directory, run `npm install` and then `npm run deploy`. Complete the hostname configuration described above.
 
 The hostname allowlist is required by the Cloudflare MCP handler to validate incoming Host headers and protect against DNS-rebinding/host-header abuse.
 

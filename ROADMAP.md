@@ -13,7 +13,7 @@ This roadmap distinguishes planned work from implemented functionality. Nothing 
 - [ ] Add contribution and local development instructions.
 
 ## Phase 1 — Dating Dong core contracts
-- [ ] Define Dating Dong-owned versioned schemas for accounts, profiles, consent and sessions.
+- [x] Define Dating Dong-owned versioned validation contracts for profiles and consent. Account and session schemas remain open.
 - [ ] Define authentication, authorization, ownership and revocation rules.
 - [ ] Add contract tests and a local development environment.
 - [ ] Keep external integration interfaces behind adapter boundaries.

@@ -1,37 +1,73 @@
 <!doctype html>
-<html lang="en">
+<html lang="de">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dating Dong — Sensor Session</title>
+  <meta name="theme-color" content="#f7eaff">
+  <title>Dating Dong — Human Game</title>
   <style>
-    :root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; }
-    body { max-width: 760px; margin: 3rem auto; padding: 0 1.25rem; }
-    main { border: 1px solid #8886; border-radius: 16px; padding: 1.5rem; }
-    button { padding: .7rem 1rem; margin: .5rem .5rem .5rem 0; }
-    pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #8881; padding: 1rem; border-radius: 10px; }
-    .muted { opacity: .75; }
-    .notice { border-left: 3px solid #888; padding-left: 1rem; }
+    :root{font:16px/1.5 ui-rounded,"SF Pro Rounded",system-ui,sans-serif;color:#38205f;background:#f9efff}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#fff 0,#f4e8ff 48%,#ffeaf4 100%);padding:24px}
+    main{max-width:1120px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+    .brand{font-size:clamp(1.35rem,3vw,2rem);font-weight:850;letter-spacing:-.04em;color:#55258c}.brand span{color:#ee5aa8}
+    .pill,.panel{background:#ffffffc9;border:1px solid #fff;border-radius:24px;box-shadow:0 12px 36px #8c55bd18}
+    .pill{padding:9px 16px;font-weight:700;color:#7543a2}
+    .steps{display:flex;justify-content:center;gap:clamp(10px,4vw,44px);padding:14px;margin-bottom:18px;flex-wrap:wrap}
+    .step{font-size:.9rem;color:#977eae}.step b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#f0e2ff;color:#7c3db1;margin-right:6px}.step.active{color:#5b2690;font-weight:800}.step.active b{background:#df4fa8;color:white}
+    .layout{display:grid;grid-template-columns:230px minmax(0,1fr) 230px;gap:16px;align-items:stretch}
+    .panel{padding:20px}.intro h1{font-size:1.55rem;line-height:1.15;margin:0 0 12px}.intro p{margin:0 0 18px;color:#684d82}
+    .hint{display:flex;gap:10px;align-items:center;margin:14px 0;color:#55377a;font-size:.92rem}.hint i{font-style:normal;font-size:1.4rem;background:#f2e4ff;border-radius:15px;padding:8px}
+    .game{min-height:450px;position:relative;overflow:hidden;padding:0;background:linear-gradient(160deg,#8ed5ff,#c8b7ff 55%,#ffd8ed);border:5px solid #fff}
+    .scenery{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,#c5efb0 0 18%,transparent 48%),linear-gradient(180deg,transparent 65%,#a9e6a5 100%)}
+    .rainbow{position:absolute;width:360px;height:180px;border:18px solid #ff9ccf;border-bottom:0;border-radius:220px 220px 0 0;left:50%;top:35px;transform:translateX(-50%);opacity:.65;box-shadow:inset 0 18px #ffe68c,inset 0 36px #a5e8c5,inset 0 54px #9bd5ff}
+    .cloud{position:absolute;color:#fff;font-size:3rem;opacity:.85}.c1{left:5%;top:15%}.c2{right:7%;top:28%}
+    .gamehead{position:relative;z-index:2;text-align:center;padding:20px 12px 0}.gamehead h2{margin:0;font-size:1.35rem}.gamehead p{margin:4px;color:#553b80}
+    #playfield{position:absolute;inset:105px 16px 18px;z-index:3;outline:none}
+    .bunny{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);font-size:clamp(4rem,9vw,6rem);filter:drop-shadow(0 8px 8px #6944a333);pointer-events:none;transition:left .15s,top .15s}
+    .target{position:absolute;border:0;background:#fff9;border-radius:50%;width:58px;height:58px;font-size:2rem;box-shadow:0 5px 20px #a84fba55;cursor:pointer;animation:bob 1.4s ease-in-out infinite alternate}
+    @keyframes bob{to{transform:translateY(-8px) rotate(8deg)}}
+    .controls{position:absolute;z-index:4;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center}
+    .controls span{background:#ffffffc9;border-radius:12px;padding:7px 12px;font-size:.85rem;font-weight:700}
+    .status{display:flex;align-items:center;gap:8px;color:#18794e;font-weight:800;margin-bottom:10px}.dot{width:10px;height:10px;border-radius:50%;background:#39c77a;box-shadow:0 0 0 5px #39c77222}
+    .check{padding:10px 0;border-top:1px solid #eee2f7;font-size:.92rem}.check:first-of-type{border-top:0}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.btn{border:0;border-radius:16px;padding:13px 20px;font:inherit;font-weight:800;cursor:pointer;background:linear-gradient(100deg,#9a5be7,#ed65b1);color:white;box-shadow:0 8px 20px #b25bc533}.btn.secondary{background:#fff;color:#74429e;border:1px solid #e8d8f5;box-shadow:none}.btn:disabled{opacity:.45;cursor:not-allowed}
+    .consent{font-size:.88rem;color:#765d8d}.consent input{accent-color:#b14fe1}
+    #result{display:none;margin-top:18px;padding:20px;border-radius:20px;background:#fff;border:1px solid #eadcf5;box-shadow:0 8px 28px #8c55bd14}#result.visible{display:block}#result h2{margin:0 0 8px}
+    .score{font-size:2rem;font-weight:900;color:#8c43c4}.note{font-size:.85rem;color:#806b91}
+    #seal{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}.intro,.side{padding:16px}.game{min-height:420px}.top{align-items:flex-start;flex-direction:column}}
   </style>
   <script src="../src/sensor/dating-dong-sensor.js"></script>
   <script defer src="./session.js"></script>
 </head>
 <body>
-  <main>
-    <h1>Dating Dong Sensor</h1>
-    <p>This is an experimental, local-only interaction-sensing proof of concept.</p>
-    <p class="notice">When active, this page observes interaction timing and movement in this browser tab. Raw events remain in this page's memory. This prototype has no network submission or account connection.</p>
-    <label><input id="consent" type="checkbox"> I understand and agree to start this local sensor session.</label>
-    <div>
-      <button id="start" type="button">Start local session</button>
-      <button id="stop" type="button" disabled>Stop and view result</button>
-    </div>
-    <div id="seal" aria-label="Sensor attribution"></div>
-    <p id="state" role="status" aria-live="polite">Sensor is stopped.</p>
-    <h2>Session result</h2>
-    <pre id="result">No measurement yet.</pre>
-    <p class="muted">The result is an experimental statistical indicator. It does not establish identity, honesty, intent, or compatibility.</p>
-    <p class="muted">Bundled engine attribution: SEBKLAEY Agency — authorized Dating Dong copy of EDNA-1 source.</p>
-  </main>
+<main>
+  <header class="top"><div class="brand">♡ Dating <span>Dong</span></div><div class="pill">🌈 Human Interaction Game</div></header>
+  <nav class="panel steps" aria-label="Ablauf"><span class="step active"><b>1</b> Start</span><span class="step active"><b>2</b> Spiel</span><span class="step"><b>3</b> Auswertung</span><span class="step"><b>4</b> Ergebnis</span></nav>
+  <section class="layout">
+    <aside class="panel intro"><h1>Das Human Game 🐰</h1><p>Ein kleines Sternesammel-Spiel. Bewege die Maus, klicke die Sterne und nutze die Pfeiltasten oder WASD.</p>
+      <div class="hint"><i>🖱️</i><span>Maus bewegen und Sterne anklicken</span></div>
+      <div class="hint"><i>⌨️</i><span>Pfeiltasten oder WASD benutzen</span></div>
+      <div class="hint"><i>✨</i><span>Einfach spielen und Spass haben</span></div>
+    </aside>
+    <section class="panel game" aria-label="Sternesammel-Spiel">
+      <div class="scenery"></div><div class="rainbow"></div><div class="cloud c1">☁️</div><div class="cloud c2">☁️</div>
+      <div class="gamehead"><h2>Hilf Häschen, Sterne zu sammeln! ⭐</h2><p id="gamecopy">Starte die Session und sammle 10 Sterne.</p></div>
+      <div id="playfield" tabindex="0" aria-label="Spielfeld"><div class="bunny" id="bunny">🐰</div><button class="target" id="target" type="button" aria-label="Stern einsammeln">⭐</button></div>
+      <div class="controls"><span>⌨️ ← ↑ ↓ → / WASD</span><span>🖱️ Klick</span><span id="count">0 / 10 ⭐</span></div>
+    </section>
+    <aside class="panel side"><div class="status"><span class="dot"></span><span id="sensorstatus">Sensor bereit</span></div><p class="note">Mit deiner Zustimmung werden Interaktionssignale lokal in diesem Browser erfasst.</p>
+      <div class="check">🌸 Mausbewegung</div><div class="check">🌷 Tastaturaktivität</div><div class="check">🦋 Spielinteraktion</div>
+      <p class="note">Die Rohdaten verlassen diese Seite in diesem Prototyp nicht.</p>
+    </aside>
+  </section>
+  <div class="panel" style="margin-top:16px;padding:18px">
+    <label class="consent"><input id="consent" type="checkbox"> Ich stimme der lokalen Sensor-Messung für diese Spielsession zu.</label>
+    <div class="actions"><button class="btn" id="start" type="button">Spiel starten 🐇</button><button class="btn secondary" id="stop" type="button" disabled>Session beenden</button></div>
+    <p id="state" role="status" aria-live="polite" class="note">Noch keine Messung gestartet.</p>
+    <div id="seal" aria-hidden="true"></div>
+    <section id="result" aria-live="polite"><h2>✨ Deine Sensor-Auswertung</h2><div class="score" id="score"></div><p id="classification"></p><pre id="details" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre><p class="note">Der Wert ist ein experimenteller statistischer Indikator, kein Identitätsnachweis. „100“ ist die gerundete Anzeige des Scores.</p></section>
+  </div>
+</main>
 </body>
 </html>

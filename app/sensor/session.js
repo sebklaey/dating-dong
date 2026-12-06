@@ -7,6 +7,41 @@
   let sensor = null, poll = null, points = 0, active = false, finished = false;
   const maxPoints = 10;
 
+  function playDoorbell() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    try {
+      const ctx = new AudioCtx();
+      const now = ctx.currentTime;
+      // A soft, friendly two-note "ding-dong", synthesized locally.
+      [[659.25, 0], [523.25, 0.34]].forEach(([frequency, delay]) => {
+        const osc = ctx.createOscillator();
+        const overtone = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const tone = ctx.createGain();
+        osc.type = "sine";
+        overtone.type = "sine";
+        osc.frequency.setValueAtTime(frequency, now + delay);
+        overtone.frequency.setValueAtTime(frequency * 2, now + delay);
+        gain.gain.setValueAtTime(0.0001, now + delay);
+        gain.gain.exponentialRampToValueAtTime(0.16, now + delay + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + delay + 0.72);
+        tone.gain.value = 0.18;
+        osc.connect(gain);
+        overtone.connect(tone);
+        tone.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + delay);
+        overtone.start(now + delay);
+        osc.stop(now + delay + 0.75);
+        overtone.stop(now + delay + 0.75);
+      });
+      window.setTimeout(() => ctx.close().catch(() => {}), 1400);
+    } catch (_) {
+      // Sound is decorative; the game remains usable if audio is unavailable.
+    }
+  }
+
   function placeTarget() {
     const maxX = Math.max(0, field.clientWidth - 68);
     const maxY = Math.max(0, field.clientHeight - 68);
@@ -69,6 +104,7 @@
     if (!consent.checked) { state.textContent = "Bitte zuerst der lokalen Messung zustimmen."; return; }
     if (sensor) return;
     points = 0; finished = false; active = true; target.hidden = false;
+    playDoorbell();
     $("count").textContent = "0 / " + maxPoints + " ⭐";
     $("gamecopy").textContent = "Sammle die Sterne mit Maus und Tastatur!";
     result.classList.remove("visible");

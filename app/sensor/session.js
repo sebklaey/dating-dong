@@ -15,6 +15,7 @@
     if (sensor) return;
     sensor = new window.DatingDongSensor();
     sensor.observe(document);
+    sensor.showSeal(document.getElementById("seal"));
     start.disabled = true;
     stop.disabled = false;
     state.textContent = "Local sensor session active. Nothing is being transmitted.";

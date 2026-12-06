@@ -3,71 +3,89 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7eaff">
-  <title>Dating Dong — Human Game</title>
+  <meta name="theme-color" content="#f8edf5">
+  <meta name="description" content="Dating Dong — eine kleine Begegnung beginnt mit einem Ding Dong.">
+  <title>Dating Dong — Meet someone lovely</title>
   <style>
-    :root{font:16px/1.5 ui-rounded,"SF Pro Rounded",system-ui,sans-serif;color:#38205f;background:#f9efff}
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#fff 0,#f4e8ff 48%,#ffeaf4 100%);padding:24px}
-    main{max-width:1120px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
-    .brand{font-size:clamp(1.35rem,3vw,2rem);font-weight:850;letter-spacing:-.04em;color:#55258c}.brand span{color:#ee5aa8}
-    .pill,.panel{background:#ffffffc9;border:1px solid #fff;border-radius:24px;box-shadow:0 12px 36px #8c55bd18}
-    .pill{padding:9px 16px;font-weight:700;color:#7543a2}
-    .steps{display:flex;justify-content:center;gap:clamp(10px,4vw,44px);padding:14px;margin-bottom:18px;flex-wrap:wrap}
-    .step{font-size:.9rem;color:#977eae}.step b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#f0e2ff;color:#7c3db1;margin-right:6px}.step.active{color:#5b2690;font-weight:800}.step.active b{background:#df4fa8;color:white}
-    .layout{display:grid;grid-template-columns:230px minmax(0,1fr) 230px;gap:16px;align-items:stretch}
-    .panel{padding:20px}.intro h1{font-size:1.55rem;line-height:1.15;margin:0 0 12px}.intro p{margin:0 0 18px;color:#684d82}
-    .hint{display:flex;gap:10px;align-items:center;margin:14px 0;color:#55377a;font-size:.92rem}.hint i{font-style:normal;font-size:1.4rem;background:#f2e4ff;border-radius:15px;padding:8px}
-    .game{min-height:450px;position:relative;overflow:hidden;padding:0;background:linear-gradient(160deg,#8ed5ff,#c8b7ff 55%,#ffd8ed);border:5px solid #fff}
-    .scenery{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,#c5efb0 0 18%,transparent 48%),linear-gradient(180deg,transparent 65%,#a9e6a5 100%)}
-    .rainbow{position:absolute;width:360px;height:180px;border:18px solid #ff9ccf;border-bottom:0;border-radius:220px 220px 0 0;left:50%;top:35px;transform:translateX(-50%);opacity:.65;box-shadow:inset 0 18px #ffe68c,inset 0 36px #a5e8c5,inset 0 54px #9bd5ff}
-    .cloud{position:absolute;color:#fff;font-size:3rem;opacity:.85}.c1{left:5%;top:15%}.c2{right:7%;top:28%}
-    .gamehead{position:relative;z-index:2;text-align:center;padding:20px 12px 0}.gamehead h2{margin:0;font-size:1.35rem}.gamehead p{margin:4px;color:#553b80}
-    #playfield{position:absolute;inset:105px 16px 18px;z-index:3;outline:none}
-    .bunny{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);font-size:clamp(4rem,9vw,6rem);filter:drop-shadow(0 8px 8px #6944a333);pointer-events:none;transition:left .15s,top .15s}
-    .target{position:absolute;border:0;background:#fff9;border-radius:50%;width:58px;height:58px;font-size:2rem;box-shadow:0 5px 20px #a84fba55;cursor:pointer;animation:bob 1.4s ease-in-out infinite alternate}
-    @keyframes bob{to{transform:translateY(-8px) rotate(8deg)}}
-    .controls{position:absolute;z-index:4;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center}
-    .controls span{background:#ffffffc9;border-radius:12px;padding:7px 12px;font-size:.85rem;font-weight:700}
-    .status{display:flex;align-items:center;gap:8px;color:#18794e;font-weight:800;margin-bottom:10px}.dot{width:10px;height:10px;border-radius:50%;background:#39c77a;box-shadow:0 0 0 5px #39c77222}
-    .check{padding:10px 0;border-top:1px solid #eee2f7;font-size:.92rem}.check:first-of-type{border-top:0}
-    .actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.btn{border:0;border-radius:16px;padding:13px 20px;font:inherit;font-weight:800;cursor:pointer;background:linear-gradient(100deg,#9a5be7,#ed65b1);color:white;box-shadow:0 8px 20px #b25bc533}.btn.secondary{background:#fff;color:#74429e;border:1px solid #e8d8f5;box-shadow:none}.btn:disabled{opacity:.45;cursor:not-allowed}
-    .consent{font-size:.88rem;color:#765d8d}.consent input{accent-color:#b14fe1}
-    #result{display:none;margin-top:18px;padding:20px;border-radius:20px;background:#fff;border:1px solid #eadcf5;box-shadow:0 8px 28px #8c55bd14}#result.visible{display:block}#result h2{margin:0 0 8px}
-    .score{font-size:2rem;font-weight:900;color:#8c43c4}.note{font-size:.85rem;color:#806b91}
+    :root{font:16px/1.5 ui-rounded,"SF Pro Rounded",system-ui,sans-serif;color:#38243a;background:#fbf4f7}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#fff 0,#fbf0f5 55%,#f2eafa 100%);padding:clamp(14px,3vw,32px)}
+    main{max-width:1050px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}
+    .brand{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:900;letter-spacing:-.06em;color:#59304d}.brand span{color:#d65d91}
+    .tag{border:1px solid #f1dce7;background:#fff9;border-radius:99px;padding:8px 14px;color:#87536d;font-size:.88rem;font-weight:700}
+    .panel{background:#ffffffd9;border:1px solid #fff;border-radius:26px;box-shadow:0 16px 48px #75425e12;padding:clamp(18px,3vw,28px)}
+    h1,h2,p{margin-top:0}h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.08;letter-spacing:-.04em;margin-bottom:10px}h2{font-size:1.2rem;margin-bottom:8px}
+    .lead{color:#795e70;max-width:680px;margin-bottom:24px}
+    .choices{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0}
+    fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-weight:850;color:#603b54;margin-bottom:10px}
+    .options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .option{position:relative}.option input{position:absolute;opacity:0;pointer-events:none}
+    .option span{display:flex;align-items:center;gap:9px;min-height:54px;padding:10px 12px;border:1.5px solid #ead9e2;border-radius:16px;background:#fff;color:#644b5a;font-weight:700;cursor:pointer;transition:.18s}
+    .option span b{font-size:1.35rem;font-weight:400}.option input:checked+span{border-color:#d65d91;background:#fff0f6;color:#8e3560;box-shadow:0 0 0 3px #d65d9118}.option input:focus-visible+span{outline:3px solid #a878d8;outline-offset:2px}
+    .privacy{font-size:.88rem;color:#806c79;background:#fbf5f8;border-radius:14px;padding:12px 14px;margin:16px 0}
+    .consent{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;color:#705a68;margin:18px 0}.consent input{margin-top:5px;accent-color:#c64f87}
+    .btn{border:0;border-radius:16px;padding:13px 20px;font:inherit;font-weight:850;cursor:pointer;background:linear-gradient(110deg,#b56bd0,#df6396);color:#fff;box-shadow:0 9px 22px #bd67952b}.btn:disabled{opacity:.45;cursor:not-allowed}.btn.secondary{background:#fff;color:#8b4d70;border:1px solid #edd9e4;box-shadow:none}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .scene{position:relative;overflow:hidden;min-height:390px;margin-top:22px;padding:0;background:linear-gradient(180deg,#c9e9f2 0%,#f9dce9 65%,#c5dcae 100%);border:5px solid #fff}
+    .garden{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,#91bd80 0 16%,transparent 52%),linear-gradient(180deg,transparent 65%,#8dbb7d 100%)}
+    .sun{position:absolute;right:9%;top:9%;width:62px;height:62px;border-radius:50%;background:#fff0b7;box-shadow:0 0 50px #fff4b7}
+    .flowers{position:absolute;bottom:8px;font-size:clamp(1.4rem,4vw,2.5rem);letter-spacing:8px;white-space:nowrap}
+    .house{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(68%,440px);height:78%;background:#fff0df;border:7px solid #fff8ed;border-bottom:0;border-radius:150px 150px 0 0;box-shadow:0 10px 35px #6f536633}
+    .roof{position:absolute;top:-30px;left:-7%;width:114%;height:70px;background:#bd7f88;clip-path:polygon(50% 0,100% 100%,0 100%)}
+    .door{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:76%;width:42%;min-width:115px;background:linear-gradient(90deg,#88576a,#a96e7c 48%,#88576a);border:7px solid #f9dfd1;border-bottom:0;border-radius:90px 90px 0 0;box-shadow:inset 8px 0 12px #5c354455;transition:transform .9s ease,opacity .5s}
+    .door.open{transform:translateX(42%) perspective(500px) rotateY(-55deg);transform-origin:left center}
+    .knob{position:absolute;right:12%;top:52%;width:12px;height:12px;background:#f7d58a;border-radius:50%;box-shadow:0 0 0 3px #986b57}
+    .welcome{position:absolute;z-index:2;left:50%;top:22px;transform:translateX(-50%);width:90%;text-align:center;color:#573c54}
+    .welcome h2{font-size:clamp(1.1rem,3vw,1.5rem);margin-bottom:3px}.welcome p{font-size:.92rem;margin:0}
+    .person{position:absolute;z-index:1;left:50%;bottom:18%;transform:translateX(-50%);font-size:clamp(4rem,10vw,6rem);opacity:0;transition:opacity .6s,transform .6s;filter:drop-shadow(0 8px 9px #59405233)}
+    .person.visible{opacity:1;transform:translateX(-50%) translateY(-8px)}
+    .door-cta{position:absolute;z-index:4;bottom:18px;left:50%;transform:translateX(-50%);white-space:nowrap}
+    .gamebar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;color:#765d6e;font-size:.9rem}
+    .heart{position:absolute;z-index:5;border:0;background:#ffffffdf;border-radius:50%;width:54px;height:54px;font-size:1.8rem;box-shadow:0 5px 20px #98547b38;cursor:pointer;animation:float 1.6s ease-in-out infinite alternate}
+    @keyframes float{to{transform:translateY(-9px) rotate(8deg)}}
+    #result{display:none;margin-top:18px;padding:20px;border-radius:20px;background:#fff;border:1px solid #eedde6}#result.visible{display:block}
+    .score{font-size:2rem;font-weight:900;color:#b34e83}.note{font-size:.85rem;color:#806c79}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.78rem;color:#685564;background:#fbf7f9;padding:12px;border-radius:12px}
     #seal{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-    @media(max-width:850px){.layout{grid-template-columns:1fr}.intro,.side{padding:16px}.game{min-height:420px}.top{align-items:flex-start;flex-direction:column}}
+    @media(max-width:700px){.choices{grid-template-columns:1fr}.scene{min-height:360px}.house{width:82%}.top{align-items:flex-start;flex-direction:column}.options{gap:8px}.option span{font-size:.92rem}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
   </style>
   <script src="../src/sensor/dating-dong-sensor.js"></script>
   <script defer src="./session.js"></script>
 </head>
 <body>
 <main>
-  <header class="top"><div class="brand">♡ Dating <span>Dong</span></div><div class="pill">🌈 Human Interaction Game</div></header>
-  <nav class="panel steps" aria-label="Ablauf"><span class="step active"><b>1</b> Start</span><span class="step active"><b>2</b> Spiel</span><span class="step"><b>3</b> Auswertung</span><span class="step"><b>4</b> Ergebnis</span></nav>
-  <section class="layout">
-    <aside class="panel intro"><h1>Das Human Game 🐰</h1><p>Ein kleines Sternesammel-Spiel. Bewege die Maus, klicke die Sterne und nutze die Pfeiltasten oder WASD.</p>
-      <div class="hint"><i>🖱️</i><span>Maus bewegen und Sterne anklicken</span></div>
-      <div class="hint"><i>⌨️</i><span>Pfeiltasten oder WASD benutzen</span></div>
-      <div class="hint"><i>✨</i><span>Einfach spielen und Spass haben</span></div>
-    </aside>
-    <section class="panel game" aria-label="Sternesammel-Spiel">
-      <div class="scenery"></div><div class="rainbow"></div><div class="cloud c1">☁️</div><div class="cloud c2">☁️</div>
-      <div class="gamehead"><h2>Hilf Häschen, Sterne zu sammeln! ⭐</h2><p id="gamecopy">Starte die Session und sammle 10 Sterne.</p></div>
-      <div id="playfield" tabindex="0" aria-label="Spielfeld"><div class="bunny" id="bunny">🐰</div><button class="target" id="target" type="button" aria-label="Stern einsammeln">⭐</button></div>
-      <div class="controls"><span>⌨️ ← ↑ ↓ → / WASD</span><span>🖱️ Klick</span><span id="count">0 / 10 ⭐</span></div>
-    </section>
-    <aside class="panel side"><div class="status"><span class="dot"></span><span id="sensorstatus">Sensor bereit</span></div><p class="note">Mit deiner Zustimmung werden Interaktionssignale lokal in diesem Browser erfasst.</p>
-      <div class="check">🌸 Mausbewegung</div><div class="check">🌷 Tastaturaktivität</div><div class="check">🦋 Spielinteraktion</div>
-      <p class="note">Die Rohdaten verlassen diese Seite in diesem Prototyp nicht.</p>
-    </aside>
+  <header class="top"><div class="brand">♡ Dating <span>Dong</span></div><div class="tag">A little hello can become something lovely</div></header>
+  <section class="panel">
+    <h1>Wen möchtest du kennenlernen? 💗</h1>
+    <p class="lead">Du entscheidest, wer dir die Tür öffnet. Wähle zuerst, wie du dich beschreibst, und dann, wem du begegnen möchtest.</p>
+    <div class="choices">
+      <fieldset><legend>1. Ich bin …</legend><div class="options">
+        <label class="option"><input type="radio" name="identity" value="Frau"><span><b>♀</b> Eine Frau</span></label>
+        <label class="option"><input type="radio" name="identity" value="Mann"><span><b>♂</b> Ein Mann</span></label>
+        <label class="option"><input type="radio" name="identity" value="Non-binär"><span><b>⚧</b> Non-binär</span></label>
+        <label class="option"><input type="radio" name="identity" value="Keine Angabe"><span><b>♡</b> Keine Angabe</span></label>
+      </div></fieldset>
+      <fieldset><legend>2. Wen möchtest du treffen?</legend><div class="options">
+        <label class="option"><input type="radio" name="preference" value="Mann"><span><b>🧔</b> Einen Mann</span></label>
+        <label class="option"><input type="radio" name="preference" value="Frau"><span><b>👩</b> Eine Frau</span></label>
+        <label class="option"><input type="radio" name="preference" value="Non-binär"><span><b>🧑</b> Non-binäre Person</span></label>
+        <label class="option"><input type="radio" name="preference" value="Offen für alle"><span><b>💞</b> Offen für alle</span></label>
+      </div></fieldset>
+    </div>
+    <div class="privacy">🔒 Deine Auswahl steuert nur diese Demo-Begegnung. Die Sensor-Messung läuft lokal in diesem Browser; Rohdaten werden von diesem Prototyp nicht übertragen oder gespeichert.</div>
+    <label class="consent"><input id="consent" type="checkbox"><span>Ich stimme zu, dass während des Spiels lokale Interaktionssignale für diese experimentelle Sensor-Demo erfasst werden.</span></label>
+    <div class="actions"><button class="btn" id="start" type="button">Klingeln &amp; Begegnung starten 🔔</button><button class="btn secondary" id="stop" type="button" disabled>Session beenden</button></div>
+    <p id="state" class="note" role="status" aria-live="polite">Wähle deine Angaben und stimme der lokalen Messung zu.</p>
   </section>
-  <div class="panel" style="margin-top:16px;padding:18px">
-    <label class="consent"><input id="consent" type="checkbox"> Ich stimme der lokalen Sensor-Messung für diese Spielsession zu.</label>
-    <div class="actions"><button class="btn" id="start" type="button">Spiel starten 🐇</button><button class="btn secondary" id="stop" type="button" disabled>Session beenden</button></div>
-    <p id="state" role="status" aria-live="polite" class="note">Noch keine Messung gestartet.</p>
-    <div id="seal" aria-hidden="true"></div>
-    <section id="result" aria-live="polite"><h2>✨ Deine Sensor-Auswertung</h2><div class="score" id="score"></div><p id="classification"></p><pre id="details" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre><p class="note">Der Wert ist ein experimenteller statistischer Indikator, kein Identitätsnachweis. „100“ ist die gerundete Anzeige des Scores.</p></section>
-  </div>
+  <section class="panel scene" aria-label="Romantischer Garten und Haustür">
+    <div class="garden"></div><div class="sun"></div><div class="flowers">🌷 🌼 🌸 🌿 🌺 🌷 🌼</div>
+    <div class="house"><div class="roof"></div><div class="door" id="door"><span class="knob"></span></div></div>
+    <div class="welcome"><h2 id="sceneTitle">Ein kleiner Moment. Eine neue Begegnung.</h2><p id="sceneCopy">Wenn du bereit bist, klingel an der Tür.</p></div>
+    <div class="person" id="person" aria-live="polite">💗</div>
+    <button class="btn door-cta" id="bell" type="button" disabled>🔔 Ding Dong!</button>
+  </section>
+  <div class="gamebar"><span id="gameHint">Nach dem Öffnen: Bewege die Maus, klicke Herzen oder nutze die Pfeiltasten.</span><strong id="count">0 / 8 💗</strong></div>
+  <div id="seal" aria-hidden="true"></div>
+  <section id="result" aria-live="polite"><h2>Deine Sensor-Auswertung ✨</h2><div class="score" id="score"></div><p id="classification"></p><pre id="details"></pre><p class="note">Experimenteller statistischer Interaktionsindikator, kein Identitäts- oder Echtheitsnachweis. Die Anzeige 100 ist gerundet und keine kryptografische Verifikation.</p></section>
 </main>
 </body>
 </html>

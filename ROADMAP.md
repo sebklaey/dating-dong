@@ -24,7 +24,7 @@ This roadmap distinguishes planned work from implemented functionality. Nothing 
 - [x] Rename the browser export to DatingDongSensor and avoid the EDNA package, MCP server and hosted service.
 - [x] Build an initial consent-gated, local-only browser session page.
 - [x] Add a bundle smoke test (written; execution still pending).
-- [ ] Replace remaining inherited EDNA naming and branding in the copied engine where appropriate, preserving required notices.
+- [x] Rename runtime-facing engine identifiers and browser export for Dating Dong; retain original source attribution and required seal.
 - [ ] Inspect and validate browser permission handling on desktop and mobile devices.
 - [ ] Build a Dating Dong-owned HTTPS sensor session page and server-side orchestration service.
 - [ ] Implement consent, cancel and local measurement lifecycle.

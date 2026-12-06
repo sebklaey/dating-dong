@@ -10,7 +10,7 @@ This roadmap distinguishes planned work from implemented functionality. Nothing 
 - [x] Create an independent MCP server package in `server/`.
 - [x] Implement `dating.system.status` and `dating.system.capabilities`.
 - [x] Add initial unit tests for the server's pure tool functions.
-- [ ] Add contribution and local development instructions.
+- [x] Add contribution and local development instructions; collaborator Klaus (Apps with Love) added.
 
 ## Phase 1 — Dating Dong core contracts
 - [x] Define Dating Dong-owned versioned validation contracts for profiles and consent. Account and session schemas remain open.

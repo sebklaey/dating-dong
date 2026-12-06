@@ -113,3 +113,11 @@ Every tool must enforce authentication, ownership, consent, rate limits and inpu
 - Matching must not treat EDNA as a truth detector or claim certainty about a person's identity, intent or compatibility.
 - Integrations must not create shared runtime or shared databases.
 - Every integration must be based on inspected, versioned contracts rather than assumed endpoints.
+
+### Dating Dong-owned sensor bundle (initial POC)
+
+- A project-local browser copy of the sensor engine is stored at `app/src/sensor/dating-dong-sensor.js` and exposed as `DatingDongSensor`.
+- The source provenance and rights-holder authorization are recorded in `app/src/sensor/NOTICE.md`.
+- The initial UI lives at `app/sensor/`; it requires explicit local-session consent and does not submit, persist or export readings.
+- The app does not import the EDNA npm package, run the EDNA MCP server, or call the hosted EDNA endpoint.
+- This first POC is not yet connected to account authentication, server-side session binding, proof verification or matching.

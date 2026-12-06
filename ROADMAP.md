@@ -13,10 +13,10 @@ This roadmap distinguishes planned work from implemented functionality. Nothing 
 - [x] Add contribution and local development instructions; collaborator Klaus (Apps with Love) added.
 
 ## Phase 1 — Dating Dong core contracts
-- [x] Define Dating Dong-owned versioned validation contracts for profiles and consent. Account and session schemas remain open.
-- [ ] Define authentication, authorization, ownership and revocation rules.
-- [ ] Add contract tests and a local development environment.
-- [ ] Keep external integration interfaces behind adapter boundaries.
+- [x] Define Dating Dong-owned versioned validation contracts for accounts, profiles, consent and sessions.
+- [x] Define authentication trust boundary, authorization scopes, resource ownership, expiry and revocation rules.
+- [x] Add contract tests and local server development instructions.
+- [x] Define and test isolated external integration adapter boundaries.
 
 ## Phase 2 — EDNA session proof of concept
 - [ ] Inspect the EDNA client API and select the supported browser-side integration contract.

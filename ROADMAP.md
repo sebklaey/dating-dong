@@ -18,9 +18,15 @@ This roadmap distinguishes planned work from implemented functionality. Nothing 
 - [x] Add contract tests and local server development instructions.
 - [x] Define and test isolated external integration adapter boundaries.
 
-## Phase 2 — EDNA session proof of concept
-- [ ] Inspect the EDNA client API and select the supported browser-side integration contract.
-- [ ] Build a Dating Dong-owned HTTPS EDNA session page and orchestration service.
+## Phase 2 — Dating Dong sensor session proof of concept
+- [x] Inspect the existing sensor engine API and define the project-local browser bundle boundary.
+- [x] Copy the browser sensor engine into Dating Dong under the rights holder's explicit project authorization; retain source attribution.
+- [x] Rename the browser export to DatingDongSensor and avoid the EDNA package, MCP server and hosted service.
+- [x] Build an initial consent-gated, local-only browser session page.
+- [x] Add a bundle smoke test (written; execution still pending).
+- [ ] Replace remaining inherited EDNA naming and branding in the copied engine where appropriate, preserving required notices.
+- [ ] Inspect and validate browser permission handling on desktop and mobile devices.
+- [ ] Build a Dating Dong-owned HTTPS sensor session page and server-side orchestration service.
 - [ ] Implement consent, cancel and local measurement lifecycle.
 - [ ] Implement short-lived session binding and replay protection.
 - [ ] Add tests proving raw signals are not sent to the backend.

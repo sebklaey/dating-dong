@@ -2,10 +2,16 @@
   "use strict";
   const $ = (id) => document.getElementById(id);
   const consent = $("consent"), start = $("start"), stop = $("stop");
-  const state = $("state"), status = $("sensorstatus"), result = $("result");
-  const target = $("target"), bunny = $("bunny"), field = $("playfield");
-  let sensor = null, poll = null, points = 0, active = false, finished = false;
-  const maxPoints = 10;
+  const state = $("state"), result = $("result"), bell = $("bell");
+  const door = $("door"), person = $("person"), sceneTitle = $("sceneTitle");
+  const sceneCopy = $("sceneCopy"), scene = document.querySelector(".scene");
+  let sensor = null, poll = null, active = false, doorOpened = false;
+  let points = 0, heart = null, keyMoves = 0;
+
+  function selected(name) {
+    const choice = document.querySelector('input[name="' + name + '"]:checked');
+    return choice ? choice.value : "";
+  }
 
   function playDoorbell() {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -13,114 +19,164 @@
     try {
       const ctx = new AudioCtx();
       const now = ctx.currentTime;
-      // A soft, friendly two-note "ding-dong", synthesized locally.
       [[659.25, 0], [523.25, 0.34]].forEach(([frequency, delay]) => {
         const osc = ctx.createOscillator();
-        const overtone = ctx.createOscillator();
         const gain = ctx.createGain();
-        const tone = ctx.createGain();
         osc.type = "sine";
-        overtone.type = "sine";
         osc.frequency.setValueAtTime(frequency, now + delay);
-        overtone.frequency.setValueAtTime(frequency * 2, now + delay);
         gain.gain.setValueAtTime(0.0001, now + delay);
-        gain.gain.exponentialRampToValueAtTime(0.16, now + delay + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.13, now + delay + 0.025);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + delay + 0.72);
-        tone.gain.value = 0.18;
-        osc.connect(gain);
-        overtone.connect(tone);
-        tone.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now + delay);
-        overtone.start(now + delay);
-        osc.stop(now + delay + 0.75);
-        overtone.stop(now + delay + 0.75);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now + delay); osc.stop(now + delay + 0.75);
       });
       window.setTimeout(() => ctx.close().catch(() => {}), 1400);
-    } catch (_) {
-      // Sound is decorative; the game remains usable if audio is unavailable.
+    } catch (_) {}
+  }
+
+  function personFor(preference) {
+    const choices = {
+      "Mann": [{emoji:"🧔🏻", greeting:"Hallo! Schön, dass du da bist."},{emoji:"👨🏽‍🦱",greeting:"Hey! Was für eine schöne Überraschung."}],
+      "Frau": [{emoji:"👩🏻‍🦰",greeting:"Hallo! Ich freue mich, dich zu sehen."},{emoji:"👩🏽",greeting:"Hey! Komm doch näher."}],
+      "Non-binär": [{emoji:"🧑🏻‍🎤",greeting:"Hallo! Schön, dich kennenzulernen."},{emoji:"🧑🏽",greeting:"Hey! Das ist ein schöner Moment."}],
+      "Offen für alle": [
+        {emoji:"🧔🏻",greeting:"Hallo! Schön, dass du da bist."},
+        {emoji:"👩🏻‍🦰",greeting:"Hallo! Ich freue mich, dich zu sehen."},
+        {emoji:"🧑🏻‍🎤",greeting:"Hallo! Schön, dich kennenzulernen."}
+      ]
+    };
+    const list = choices[preference] || choices["Offen für alle"];
+    return list[Math.floor(Math.random() * list.length)];
+  }
+
+  function moveHeart() {
+    if (!heart || !active) return;
+    const bounds = scene.getBoundingClientRect();
+    const maxX = Math.max(12, bounds.width - 72);
+    const maxY = Math.max(130, bounds.height - 80);
+    heart.style.left = Math.round(12 + Math.random() * (maxX - 12)) + "px";
+    heart.style.top = Math.round(115 + Math.random() * (maxY - 115)) + "px";
+  }
+
+  function collectHeart() {
+    if (!active || !doorOpened || !heart) return;
+    points++;
+    $("count").textContent = points + " / 8 💗";
+    if (points >= 8) {
+      heart.remove(); heart = null;
+      $("gameHint").textContent = "Wundervoll! Du hast alle Herzen gesammelt. Du kannst weiter interagieren oder die Session beenden.";
+      sceneCopy.textContent = "Ein schöner Anfang. Danke für diesen kleinen Moment. 💗";
+    } else {
+      moveHeart();
+      heart.textContent = points % 2 ? "💖" : "💗";
     }
   }
 
-  function placeTarget() {
-    const maxX = Math.max(0, field.clientWidth - 68);
-    const maxY = Math.max(0, field.clientHeight - 68);
-    target.style.left = Math.round(Math.random() * maxX) + "px";
-    target.style.top = Math.round(Math.random() * maxY) + "px";
-    target.textContent = ["⭐","🌟","💖","✨"][Math.floor(Math.random()*4)];
-  }
-  function moveBunny(dx, dy) {
-    const x = Math.max(0, Math.min(field.clientWidth - 76, bunny.offsetLeft + dx));
-    const y = Math.max(0, Math.min(field.clientHeight - 76, bunny.offsetTop + dy));
-    bunny.style.left = x + "px"; bunny.style.top = y + "px"; bunny.style.transform = "none";
-  }
-  function collect() {
-    if (!active || finished) return;
-    points++;
-    $("count").textContent = points + " / " + maxPoints + " ⭐";
-    if (points >= maxPoints) {
-      finished = true;
-      $("gamecopy").textContent = "Wundervoll! Alle Sterne gesammelt. Du kannst weiterspielen oder beenden.";
-      target.hidden = true;
-    } else placeTarget();
-  }
-  target.addEventListener("click", collect);
-  field.addEventListener("keydown", (event) => {
-    if (!active) return;
-    const k = event.key.toLowerCase();
-    const map = {arrowleft:[-18,0],a:[-18,0],arrowright:[18,0],d:[18,0],arrowup:[0,-18],w:[0,-18],arrowdown:[0,18],s:[0,18]};
-    if (map[k]) { event.preventDefault(); moveBunny(...map[k]); }
-    if (k === " " || k === "enter") { event.preventDefault(); collect(); }
-  });
-
   function showResult(proof, reading, automatic) {
-    $("score").textContent = Math.round((proof.confidence || 0) * 100) + " / 100";
-    $("classification").textContent = "Klassifikation: " + (proof.classification || "unbekannt") + (automatic ? " · automatisch bei Human Proof 100 angezeigt" : " · Session manuell beendet");
+    const confidence = Number(proof.confidence || 0);
+    $("score").textContent = Math.round(confidence * 100) + " / 100";
+    $("classification").textContent = "Klassifikation: " + (proof.classification || "unbekannt") +
+      (automatic ? " · automatisch bei gerundetem Human Proof 100 angezeigt" : " · Session manuell beendet");
     $("details").textContent = JSON.stringify({
       classification: proof.classification ?? "insufficient_data",
       confidence: proof.confidence ?? null,
       sensoricReading: reading,
       limitations: [
         "Experimental statistical signal, not proof of real-world identity.",
-        "No raw interaction events are sent to a server.",
-        "No result is saved or exported by this prototype."
+        "Raw interaction events remain in this browser session and are not sent to a server by this prototype.",
+        "This prototype does not save or export the result."
       ]
     }, null, 2);
     result.classList.add("visible");
-    $("gamecopy").textContent = "Deine Messung ist abgeschlossen. Danke fürs Spielen! 💗";
-    $("state").textContent = "Auswertung angezeigt.";
+    state.textContent = "Die lokale Sensor-Auswertung wurde angezeigt.";
+    $("gameHint").textContent = "Deine Messung ist abgeschlossen. Danke fürs Ausprobieren!";
   }
+
   function endSession(automatic) {
     if (!sensor) return;
     if (poll) { clearInterval(poll); poll = null; }
     const proof = sensor.getHumanProof();
     const reading = sensor.getSensoricReading();
     sensor.destroy(); sensor = null; active = false;
-    start.disabled = false; stop.disabled = true; consent.checked = false;
-    status.textContent = "Sensor beendet";
+    if (heart) { heart.remove(); heart = null; }
+    stop.disabled = true; bell.disabled = true; consent.checked = false;
+    $("state").textContent = "Sensor beendet.";
     showResult(proof, reading, automatic);
   }
+
   start.addEventListener("click", () => {
-    if (!consent.checked) { state.textContent = "Bitte zuerst der lokalen Messung zustimmen."; return; }
+    if (!selected("identity") || !selected("preference")) {
+      state.textContent = "Bitte wähle aus, wie du dich beschreibst und wen du treffen möchtest.";
+      return;
+    }
+    if (!consent.checked) {
+      state.textContent = "Bitte stimme zuerst der lokalen Sensor-Messung zu.";
+      return;
+    }
     if (sensor) return;
-    points = 0; finished = false; active = true; target.hidden = false;
-    playDoorbell();
-    $("count").textContent = "0 / " + maxPoints + " ⭐";
-    $("gamecopy").textContent = "Sammle die Sterne mit Maus und Tastatur!";
+    try {
+      sensor = new window.DatingDongSensor();
+      sensor.observe(document);
+      sensor.showSeal($("seal"));
+    } catch (error) {
+      sensor = null;
+      state.textContent = "Die Sensor-Engine konnte nicht gestartet werden. Bitte lade die Seite neu.";
+      return;
+    }
+    active = true; doorOpened = false; points = 0; keyMoves = 0;
+    $("count").textContent = "0 / 8 💗";
     result.classList.remove("visible");
-    sensor = new window.DatingDongSensor();
-    sensor.observe(document);
-    sensor.showSeal($("seal"));
-    start.disabled = true; stop.disabled = false;
-    status.textContent = "Sensor aktiv";
-    state.textContent = "Session läuft. Spiele, bis Human Proof 100 erreicht oder du beendest.";
-    placeTarget(); field.focus();
+    start.disabled = true; stop.disabled = false; bell.disabled = false;
+    state.textContent = "Sensor aktiv. Jetzt kannst du an der Tür klingeln.";
+    $("gameHint").textContent = "Bewege die Maus und spiele mit den Herzen. Tastatur: Pfeiltasten, WASD oder Leertaste.";
     poll = setInterval(() => {
       if (!sensor || !active) return;
       const proof = sensor.getHumanProof();
       if (Math.round((proof.confidence || 0) * 100) >= 100) endSession(true);
     }, 400);
   });
+
+  bell.addEventListener("click", () => {
+    if (!active || doorOpened) return;
+    playDoorbell();
+    bell.disabled = true;
+    sceneCopy.textContent = "Ding Dong … jemand kommt!";
+    state.textContent = "Die Klingel ertönt. Die Tür öffnet sich …";
+    window.setTimeout(() => {
+      if (!active) return;
+      door.classList.add("open");
+      const match = personFor(selected("preference"));
+      person.textContent = match.emoji;
+      person.classList.add("visible");
+      sceneTitle.textContent = "Da bist du ja! 💗";
+      sceneCopy.textContent = match.greeting;
+      doorOpened = true;
+      heart = document.createElement("button");
+      heart.type = "button"; heart.className = "heart";
+      heart.setAttribute("aria-label", "Herz einsammeln");
+      heart.textContent = "💗";
+      heart.addEventListener("click", collectHeart);
+      scene.appendChild(heart);
+      moveHeart();
+      bell.textContent = "💞 Begegnung läuft";
+      bell.disabled = true;
+      state.textContent = "Begegnung gestartet. Sammle die Herzen mit einem Klick oder der Leertaste.";
+    }, 650);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (!active || !doorOpened) return;
+    const key = event.key.toLowerCase();
+    if (["arrowleft","arrowright","arrowup","arrowdown","a","d","w","s"].includes(key)) {
+      keyMoves++;
+      $("gameHint").textContent = "Schön! Du bewegst dich durch die Begegnung. Drücke Leertaste oder Enter, um ein Herz zu sammeln.";
+    }
+    if (key === " " || key === "enter") {
+      event.preventDefault();
+      collectHeart();
+    }
+  });
+
   stop.addEventListener("click", () => endSession(false));
   window.addEventListener("pagehide", () => {
     if (poll) clearInterval(poll);

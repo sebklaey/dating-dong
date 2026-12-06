@@ -215,6 +215,12 @@
     showResult(proof, reading, endReason, exportEnvelope, validationErrors);
   }
 
+  if (exportConsent) {
+    exportConsent.addEventListener("change", () => {
+      if (sensor) sensor.setConsent(exportConsent.checked, exportConsent.checked ? { export: true, mcp: true } : {});
+    });
+  }
+
   start.addEventListener("click", () => {
     if (!selected("identity") || !selected("preference")) {
       state.textContent = "Bitte wähle aus, wie du dich beschreibst und wen du treffen möchtest.";

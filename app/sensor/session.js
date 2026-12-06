@@ -59,8 +59,10 @@
       if (!isObject(r.measurements)) errors.push("reading.measurements muss ein Objekt sein");
       else {
         const numeric = ["meanGapMs", "medianGapMs", "longestGapMs", "pausesOver2s", "totalPauseMs", "longestPauseMs", "keysTyped", "corrections", "moveEvents", "scrollEvents", "touchEvents", "meanBurstLength"];
+        const integerMeasurements = ["pausesOver2s", "keysTyped", "corrections", "moveEvents", "scrollEvents", "touchEvents"];
         numeric.forEach((key) => {
-          if (r.measurements[key] !== undefined && !isNonNegative(r.measurements[key])) errors.push("reading.measurements." + key + " ist ungültig");
+          const value = r.measurements[key];
+          if (value !== undefined && (!isNonNegative(value) || (integerMeasurements.includes(key) && !Number.isInteger(value)))) errors.push("reading.measurements." + key + " ist ungültig");
         });
         if (r.measurements.hasGyro !== undefined && typeof r.measurements.hasGyro !== "boolean") errors.push("reading.measurements.hasGyro ist ungültig");
         const allowed = numeric.concat(["hasGyro"]);

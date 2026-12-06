@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const $ = (id) => document.getElementById(id);
-  const consent = $("consent"), start = $("start"), stop = $("stop");
+  const consent = $("consent"), exportConsent = $("exportConsent"), start = $("start"), stop = $("stop");
   const state = $("state"), result = $("result"), bell = $("bell");
   const door = $("door"), person = $("person"), sceneTitle = $("sceneTitle");
   const sceneCopy = $("sceneCopy"), scene = document.querySelector(".scene");
@@ -72,7 +72,7 @@
     }
   }
 
-  function showResult(proof, reading, automatic) {
+  function showResult(proof, reading, automatic, exportEnvelope) {
     const confidence = Number(proof.confidence || 0);
     $("score").textContent = Math.round(confidence * 100) + " / 100";
     $("classification").textContent = "Klassifikation: " + (proof.classification || "unbekannt") +
@@ -83,9 +83,10 @@
       sensoricReading: reading,
       limitations: [
         "Experimental statistical signal, not proof of real-world identity.",
-        "Raw interaction events remain in this browser session and are not sent to a server by this prototype.",
-        "This prototype does not save or export the result."
-      ]
+        "Raw interaction events remain in this browser session and are not included in the export.",
+        exportEnvelope ? "An export object was prepared locally after explicit export and MCP consent; it was not transmitted." : "No export was created because separate export and MCP consent was not granted."
+      ],
+      export: exportEnvelope || null
     }, null, 2);
     result.classList.add("visible");
     state.textContent = "Die lokale Sensor-Auswertung wurde angezeigt.";
@@ -97,11 +98,28 @@
     if (poll) { clearInterval(poll); poll = null; }
     const proof = sensor.getHumanProof();
     const reading = sensor.getSensoricReading();
+    let exportEnvelope = null;
+    if (exportConsent && exportConsent.checked) {
+      try {
+        const exported = sensor.exportReading();
+        exportEnvelope = {
+          spec: "dating-dong.sensor-evaluation.v1",
+          session_id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : "dd-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10),
+          created_at: new Date().toISOString(),
+          consent: exported.consent,
+          proof: exported.proof,
+          reading: exported.reading,
+          context: exported.context
+        };
+      } catch (error) {
+        state.textContent = "Der Export wurde nicht erstellt: " + error.message;
+      }
+    }
     sensor.destroy(); sensor = null; active = false;
     if (heart) { heart.remove(); heart = null; }
-    stop.disabled = true; bell.disabled = true; consent.checked = false;
+    stop.disabled = true; bell.disabled = true; consent.checked = false; if (exportConsent) exportConsent.checked = false;
     $("state").textContent = "Sensor beendet.";
-    showResult(proof, reading, automatic);
+    showResult(proof, reading, automatic, exportEnvelope);
   }
 
   start.addEventListener("click", () => {
@@ -116,6 +134,11 @@
     if (sensor) return;
     try {
       sensor = new window.DatingDongSensor();
+      if (exportConsent && exportConsent.checked) {
+        sensor.setConsent(true, { export: true, mcp: true });
+      } else {
+        sensor.setConsent(false, {});
+      }
       sensor.observe(document);
       sensor.showSeal($("seal"));
     } catch (error) {

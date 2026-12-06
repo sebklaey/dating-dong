@@ -3,7 +3,7 @@
  * Behavioral Biometric Human Sensoric Engine for AI
  *
  * Copyright (c) 2026 SEBKLAEY© Agency — Sebastian Kläy (@sebklaey)
- * Licensed under MIT (MIT License)
+ * Original source license: EPCAL-1.0; project authorization: see NOTICE.md.
  * Bundled inside Dating Dong; no runtime dependency on the EDNA service.
  *
  * IMPORTANT: Any product using this library must display the
@@ -25,7 +25,7 @@
   // CORE ENGINE
   // ═══════════════════════════════════════════
 
-  function EDNAEngine() {
+  function DatingDongEngine() {
     this._sealInterval = null;
     this.intervals = [];
     this.eventTimes = [];
@@ -99,7 +99,7 @@
 
   // ── Event Recorders ──
 
-  EDNAEngine.prototype.recordTouchStart = function (e) {
+  DatingDongEngine.prototype.recordTouchStart = function (e) {
     var now = Date.now();
     this.eventTimes.push(now);
     var t = (e.touches && e.touches[0]) || e;
@@ -124,14 +124,14 @@
     this.lastTapTime = now;
   };
 
-  EDNAEngine.prototype.recordTouchEnd = function () {
+  DatingDongEngine.prototype.recordTouchEnd = function () {
     if (this.touchStartTime) {
       this.touchDurations.push(Date.now() - this.touchStartTime);
       this.touchStartTime = null;
     }
   };
 
-  EDNAEngine.prototype.recordScroll = function (e) {
+  DatingDongEngine.prototype.recordScroll = function (e) {
     var now = Date.now();
     this.eventTimes.push(now);
     this.scrollEventTimes.push(now);
@@ -162,7 +162,7 @@
     }, 150);
   };
 
-  EDNAEngine.prototype.recordMove = function (e) {
+  DatingDongEngine.prototype.recordMove = function (e) {
     var now = Date.now();
     this.eventTimes.push(now);
     this.moveEventTimes.push(now);
@@ -195,7 +195,7 @@
     this.lastMoveTime = now;
   };
 
-  EDNAEngine.prototype.recordKey = function (e) {
+  DatingDongEngine.prototype.recordKey = function (e) {
     var now = Date.now();
     this.eventTimes.push(now);
     this.keyEventTimes.push(now);
@@ -217,7 +217,7 @@
     }, 500);
   };
 
-  EDNAEngine.prototype.recordGyro = function (e) {
+  DatingDongEngine.prototype.recordGyro = function (e) {
     var a = e.accelerationIncludingGravity;
     if (a && a.x != null && a.y != null && a.z != null) {
       this.hasGyro = true;
@@ -227,14 +227,14 @@
 
   // ── Statistics ──
 
-  EDNAEngine.prototype._mean = function (a) {
+  DatingDongEngine.prototype._mean = function (a) {
     if (!a.length) return 0;
     var s = 0;
     for (var i = 0; i < a.length; i++) s += a[i];
     return s / a.length;
   };
 
-  EDNAEngine.prototype._std = function (a) {
+  DatingDongEngine.prototype._std = function (a) {
     if (a.length < 2) return 0;
     var m = this._mean(a);
     var s = 0;
@@ -242,12 +242,12 @@
     return Math.sqrt(s / (a.length - 1));
   };
 
-  EDNAEngine.prototype._cv = function (a) {
+  DatingDongEngine.prototype._cv = function (a) {
     var m = this._mean(a);
     return m ? this._std(a) / m : 0;
   };
 
-  EDNAEngine.prototype._entropy = function (arr, bins) {
+  DatingDongEngine.prototype._entropy = function (arr, bins) {
     bins = bins || 10;
     if (arr.length < 8) return 0.5;
     var sorted = [];
@@ -281,7 +281,7 @@
     return H / (Math.log(bins) / Math.LN2);
   };
 
-  EDNAEngine.prototype._autocorrelation = function (arr) {
+  DatingDongEngine.prototype._autocorrelation = function (arr) {
     if (arr.length < 8) return 0;
     var m = this._mean(arr);
     var num = 0,
@@ -298,7 +298,7 @@
   // Gaps between ALL consecutive interaction events (moves, keys, scrolls,
   // touches) — the true interaction cadence. Key/scroll-only intervals are
   // kept in this.intervals for backwards compatibility of derived scorers.
-  EDNAEngine.prototype._allGaps = function () {
+  DatingDongEngine.prototype._allGaps = function () {
     var g = [];
     for (var i = 1; i < this.eventTimes.length; i++) {
       var d = this.eventTimes[i] - this.eventTimes[i - 1];
@@ -309,7 +309,7 @@
 
   // ── Signal Scorers (0-1, higher = more human) ──
 
-  EDNAEngine.prototype._scoreTimingDistribution = function () {
+  DatingDongEngine.prototype._scoreTimingDistribution = function () {
     var gaps = this._allGaps();
     if (gaps.length < 12) return null;
     var p = [];
@@ -331,7 +331,7 @@
     return Math.min(1, 0.45 + rawCv * 0.3);
   };
 
-  EDNAEngine.prototype._scoreEntropy = function () {
+  DatingDongEngine.prototype._scoreEntropy = function () {
     var gaps = this._allGaps();
     if (gaps.length < 12) return null;
     var e = this._entropy(gaps);
@@ -341,7 +341,7 @@
     return 0.4;
   };
 
-  EDNAEngine.prototype._scoreAutocorrelation = function () {
+  DatingDongEngine.prototype._scoreAutocorrelation = function () {
     var gaps = this._allGaps();
     if (gaps.length < 12) return null;
     var ac = this._autocorrelation(gaps);
@@ -350,7 +350,7 @@
     return 0.4;
   };
 
-  EDNAEngine.prototype._scoreDrift = function () {
+  DatingDongEngine.prototype._scoreDrift = function () {
     var gaps0 = this._allGaps();
     if (gaps0.length < 20) return null;
     var recent = gaps0.slice(-200);
@@ -364,7 +364,7 @@
     return 0.35;
   };
 
-  EDNAEngine.prototype._scorePathCurvature = function () {
+  DatingDongEngine.prototype._scorePathCurvature = function () {
     if (this.moveAngles.length < 12) return null;
     var diffs = [];
     for (var i = 1; i < this.moveAngles.length; i++) {
@@ -376,7 +376,7 @@
     return 0.3;
   };
 
-  EDNAEngine.prototype._scoreSpeedVariation = function () {
+  DatingDongEngine.prototype._scoreSpeedVariation = function () {
     if (this.moveSpeeds.length < 12) return null;
     var c = this._cv(this.moveSpeeds);
     var s = 0.5;
@@ -386,7 +386,7 @@
     return Math.max(0.05, Math.min(1, s));
   };
 
-  EDNAEngine.prototype._scoreScroll = function () {
+  DatingDongEngine.prototype._scoreScroll = function () {
     if (this.scrollIntervals.length < 5) return null;
     var c = this._cv(this.scrollIntervals);
     var vc = this._cv(this.scrollVelocities);
@@ -398,7 +398,7 @@
     return Math.max(0.05, Math.min(1, s));
   };
 
-  EDNAEngine.prototype._scoreGyro = function () {
+  DatingDongEngine.prototype._scoreGyro = function () {
     if (!this.hasGyro || this.gyroMagnitudes.length < 10) return null;
     var c = this._cv(this.gyroMagnitudes);
     if (c > 0.004 && c < 3) return 0.95;
@@ -406,26 +406,26 @@
     return 0.4;
   };
 
-  EDNAEngine.prototype._scoreTouchArea = function () {
+  DatingDongEngine.prototype._scoreTouchArea = function () {
     if (this.touchAreas.length < 6) return null;
     var c = this._cv(this.touchAreas);
     return c > 0.06 ? Math.min(1, 0.6 + c * 0.8) : 0.15;
   };
 
-  EDNAEngine.prototype._scoreCorrections = function () {
+  DatingDongEngine.prototype._scoreCorrections = function () {
     if (this.totalKeyCount < 25) return null;
     var r = this.deletionCount / this.totalKeyCount;
     if (r > 0.01 && r < 0.5) return Math.min(1, 0.7 + r * 0.6);
     return 0.4;
   };
 
-  EDNAEngine.prototype._scoreBursts = function () {
+  DatingDongEngine.prototype._scoreBursts = function () {
     if (this.burstLengths.length < 3) return null;
     var c = this._cv(this.burstLengths);
     return c > 0.12 ? Math.min(1, 0.55 + c * 0.5) : 0.35;
   };
 
-  EDNAEngine.prototype._scoreEventRate = function () {
+  DatingDongEngine.prototype._scoreEventRate = function () {
     var elapsed = (Date.now() - this.sessionStart) / 1000;
     var total =
       this.intervals.length + this.scrollCount + this.moveCount;
@@ -436,7 +436,7 @@
     return 0.4;
   };
 
-  EDNAEngine.prototype._scoreTouchDuration = function () {
+  DatingDongEngine.prototype._scoreTouchDuration = function () {
     if (this.touchDurations.length < 6) return null;
     var c = this._cv(this.touchDurations);
     if (c > 0.3) return Math.min(1, 0.6 + c * 0.3);
@@ -444,7 +444,7 @@
     return 0.45;
   };
 
-  EDNAEngine.prototype._scoreScrollPauses = function () {
+  DatingDongEngine.prototype._scoreScrollPauses = function () {
     if (this.scrollPauses.length < 4) return null;
     var c = this._cv(this.scrollPauses);
     if (c > 0.25) return Math.min(1, 0.6 + c * 0.35);
@@ -452,7 +452,7 @@
     return 0.45;
   };
 
-  EDNAEngine.prototype._scoreTouchZones = function () {
+  DatingDongEngine.prototype._scoreTouchZones = function () {
     if (this.tapPositionsX.length < 8) return null;
     var xCv = this._cv(this.tapPositionsX);
     var yCv = this._cv(this.tapPositionsY);
@@ -462,7 +462,7 @@
     return 0.4;
   };
 
-  EDNAEngine.prototype._scoreSwipeCharacter = function () {
+  DatingDongEngine.prototype._scoreSwipeCharacter = function () {
     if (this.swipeVelocities.length < 8) return null;
     var c = this._cv(this.swipeVelocities);
     var s = 0.5;
@@ -487,7 +487,7 @@
   // self-similar, channels interleave, and the cadence has no trend. A
   // script either repeats exactly (cyclostationary), drifts inconsistently
   // when re-randomized, or drives one channel at a time.
-  EDNAEngine.prototype._scoreChainCoherence = function () {
+  DatingDongEngine.prototype._scoreChainCoherence = function () {
     var gaps = this._allGaps();
     var n = gaps.length;
     if (n < 60 || this.eventTimes.length < 3) return null;
@@ -568,7 +568,7 @@
   // trackpad-class wheel (continuous sub-notch deltas with inertia; a mouse
   // wheel emits coarse 100px steps). A plain mouse alone can never satisfy
   // the human_verified gate — per product decision.
-  EDNAEngine.prototype._scorePointerProvenance = function () {
+  DatingDongEngine.prototype._scorePointerProvenance = function () {
     var best = 0, source = "mouse";
     var i;
 
@@ -617,7 +617,7 @@
     return best;
   };
 
-  EDNAEngine.prototype._median = function (a) {
+  DatingDongEngine.prototype._median = function (a) {
     if (!a.length) return 0;
     var s = [];
     for (var i = 0; i < a.length; i++) s.push(a[i]);
@@ -629,7 +629,7 @@
   // Pauses derived from the raw event stream: gaps between consecutive
   // interaction events. Purely descriptive — states THAT the user paused,
   // never WHY.
-  EDNAEngine.prototype._derivePauses = function (thresholdMs) {
+  DatingDongEngine.prototype._derivePauses = function (thresholdMs) {
     thresholdMs = thresholdMs || 2000;
     var ev = this.eventTimes;
     var out = [];
@@ -650,7 +650,7 @@
    * These are NOT humanness scores — they state what was observed,
    * not what it means. Always available, consent-free (computed on-device).
    */
-  EDNAEngine.prototype.getSensoricReading = function () {
+  DatingDongEngine.prototype.getSensoricReading = function () {
     var gaps = this._allGaps();
     var elapsed = (Date.now() - this.sessionStart) / 1000;
     var total = this.intervals.length + this.scrollCount + this.moveCount;
@@ -705,7 +705,7 @@
    * event-rate windows, tempo trend (accelerating/decelerating/stable)
    * and observed pauses. A single score is a snapshot; this is the curve.
    */
-  EDNAEngine.prototype.getTemporalProfile = function () {
+  DatingDongEngine.prototype.getTemporalProfile = function () {
     var elapsed = (Date.now() - this.sessionStart) / 1000;
     var total = this.intervals.length + this.scrollCount + this.moveCount;
     var gaps = this._allGaps();
@@ -809,13 +809,13 @@
    * @param {string} [label] - optional response identifier (message id, turn)
    * @returns {number} number of markers recorded
    */
-  EDNAEngine.prototype.markAIResponse = function (label) {
+  DatingDongEngine.prototype.markAIResponse = function (label) {
     this.aiResponseMarkers.push({ at: Date.now(), label: label || null });
     return this.aiResponseMarkers.length;
   };
 
   // Event stats inside a wall-clock window [from, to] (ms, session epoch).
-  EDNAEngine.prototype._windowStats = function (from, to) {
+  DatingDongEngine.prototype._windowStats = function (from, to) {
     var gaps = [];
     var prev = null;
     var count = 0;
@@ -851,7 +851,7 @@
    * never the cause or the user's feelings.
    * @param {number} [windowSec] - comparison window in seconds (default 15)
    */
-  EDNAEngine.prototype.getResponseImpact = function (windowSec) {
+  DatingDongEngine.prototype.getResponseImpact = function (windowSec) {
     windowSec = windowSec || 15;
     var now = Date.now();
     var out = [];
@@ -889,7 +889,7 @@
    * consecutive equal modes into segments.
    * @param {number} [windowSec] - window length in seconds (default 10)
    */
-  EDNAEngine.prototype.getSessionSegments = function (windowSec) {
+  DatingDongEngine.prototype.getSessionSegments = function (windowSec) {
     windowSec = windowSec || 10;
     var elapsed = (Date.now() - this.sessionStart) / 1000;
     if (elapsed < windowSec || !this.eventTimes.length) return [];
@@ -929,7 +929,7 @@
    * the cheapest high-value signal for a conversational AI.
    * @param {number} sinceSec - seconds since session start
    */
-  EDNAEngine.prototype._getContextDelta = function (sinceSec) {
+  DatingDongEngine.prototype._getContextDelta = function (sinceSec) {
     var now = Date.now();
     var elapsed = (now - this.sessionStart) / 1000;
     // Reject out-of-range anchors: negative values, non-finite input, or a
@@ -1000,7 +1000,7 @@
    * @param {object} [opts] - { since: secondsSinceSessionStart } returns a
    *   delta context (what changed since that point) instead of the full one.
    */
-  EDNAEngine.prototype.getHumanContext = function (opts) {
+  DatingDongEngine.prototype.getHumanContext = function (opts) {
     opts = opts || {};
     if (opts.since != null) return this._getContextDelta(Number(opts.since));
     var proof = this.analyze();
@@ -1090,7 +1090,7 @@
    * @param {boolean} granted - the user's decision
    * @param {object} [scope] - what is permitted, e.g. { export: true, mcp: true }
    */
-  EDNAEngine.prototype.setConsent = function (granted, scope) {
+  DatingDongEngine.prototype.setConsent = function (granted, scope) {
     this._consent = {
       granted: !!granted,
       scope: scope || {},
@@ -1099,7 +1099,7 @@
     return this._consent;
   };
 
-  EDNAEngine.prototype.getConsent = function () {
+  DatingDongEngine.prototype.getConsent = function () {
     return this._consent;
   };
 
@@ -1120,7 +1120,7 @@
    * @param {function} [onComplete] - called with the result on finalize
    * @returns {string} challenge id
    */
-  EDNAEngine.prototype.startChallenge = function (opts, onComplete) {
+  DatingDongEngine.prototype.startChallenge = function (opts, onComplete) {
     opts = opts || {};
     var type = opts.type || "rhythm";
     var ch = {
@@ -1150,7 +1150,7 @@
 
   // Bind temporary DOM capture for the active challenge. Tests and non-DOM
   // hosts feed events via feedChallengeEvent() directly.
-  EDNAEngine.prototype._bindChallengeCapture = function () {
+  DatingDongEngine.prototype._bindChallengeCapture = function () {
     if (this._challengeHandlers || typeof document === "undefined") return;
     var self = this;
     // Only browser-trusted input counts: JS-dispatched events (isTrusted=false,
@@ -1165,7 +1165,7 @@
     document.addEventListener("pointermove", this._challengeHandlers.move, true);
   };
 
-  EDNAEngine.prototype._unbindChallengeCapture = function () {
+  DatingDongEngine.prototype._unbindChallengeCapture = function () {
     if (!this._challengeHandlers || typeof document === "undefined") return;
     document.removeEventListener("pointerdown", this._challengeHandlers.down, true);
     document.removeEventListener("pointerup", this._challengeHandlers.up, true);
@@ -1178,7 +1178,7 @@
    * @param {string} kind - 'down' | 'up' | 'move'
    * @param {object} e - { clientX, clientY }
    */
-  EDNAEngine.prototype.feedChallengeEvent = function (kind, e) {
+  DatingDongEngine.prototype.feedChallengeEvent = function (kind, e) {
     var ch = this._activeChallenge;
     if (!ch || ch.status !== "pending") return;
     ch.events.push({
@@ -1189,7 +1189,7 @@
     });
   };
 
-  EDNAEngine.prototype._finalizeChallenge = function (ch) {
+  DatingDongEngine.prototype._finalizeChallenge = function (ch) {
     if (ch.status !== "pending") return;
     if (ch._timer) { clearTimeout(ch._timer); ch._timer = null; }
     ch.status = "completed";
@@ -1316,7 +1316,7 @@
    * Result of a challenge.
    * @returns {{id, type, status, score, reasons}}
    */
-  EDNAEngine.prototype.challengeResult = function (id) {
+  DatingDongEngine.prototype.challengeResult = function (id) {
     for (var i = 0; i < this.challenges.length; i++) {
       if (this.challenges[i].id === id) {
         var ch = this.challenges[i];
@@ -1331,7 +1331,7 @@
    * cannot fake. trust = passed/completed in [0,1]; null when no completed
    * challenges yet.
    */
-  EDNAEngine.prototype.getChallengeTrust = function () {
+  DatingDongEngine.prototype.getChallengeTrust = function () {
     var completed = 0, passed = 0, last = null;
     for (var i = 0; i < this.challenges.length; i++) {
       var ch = this.challenges[i];
@@ -1355,7 +1355,7 @@
    * The engine stores metadata only and never performs or fakes attestation.
    * @param {object|null} a - { origin, method, at? } or null to clear
    */
-  EDNAEngine.prototype.setAttestation = function (a) {
+  DatingDongEngine.prototype.setAttestation = function (a) {
     this.attestation = a
       ? { origin: a.origin || null, method: a.method || null, at: a.at || Date.now() }
       : null;
@@ -1366,13 +1366,13 @@
    * Export path for host apps: packages the sensoric payload that may be
    * transmitted (to the MCP server or an API). Throws unless the user has
    * explicitly consented to export. This is the ONLY supported way to move
-   * EDNA data off the device.
+   * sensor data off the device.
    * @returns {{proof: object, context: object, consent: object}}
    */
-  EDNAEngine.prototype.exportReading = function () {
+  DatingDongEngine.prototype.exportReading = function () {
     if (!this._consent.granted || !this._consent.scope.export) {
       throw new Error(
-        "exportReading: explicit user consent required — call edna.setConsent(true, { export: true }) after the user opted in. A visible Human Proof Seal is not consent."
+        "exportReading: explicit user consent required — call sensor.setConsent(true, { export: true }) after the user opted in. A visible Human Proof Seal is not consent."
       );
     }
     return {
@@ -1385,7 +1385,7 @@
 
   // ── Main Analysis ──
 
-  EDNAEngine.prototype.analyze = function () {
+  DatingDongEngine.prototype.analyze = function () {
     var total =
       this.intervals.length + this.scrollCount + this.moveCount;
     var elapsed = (Date.now() - this.sessionStart) / 1000;
@@ -1704,7 +1704,7 @@
    * app at passkey creation) or a ready JWK.
    * @param {{ credentialId: string, spki?: string, publicKeyJwk?: object }} credential
    */
-  EDNAEngine.prototype.setWebAuthnCredential = function (credential) {
+  DatingDongEngine.prototype.setWebAuthnCredential = function (credential) {
     this._webauthn = this._webauthn || { credential: null, assertion: null };
     if (!credential || !credential.credentialId) {
       this._webauthn.credential = null;
@@ -1737,7 +1737,7 @@
    * Current state of the WebAuthn hardware gate.
    * @returns {{ ok: boolean, hardware: boolean, at: string|null }}
    */
-  EDNAEngine.prototype.getWebAuthnGate = function () {
+  DatingDongEngine.prototype.getWebAuthnGate = function () {
     var a = this._webauthn && this._webauthn.assertion;
     return { ok: !!(a && a.ok), hardware: true, at: a ? a.at : null };
   };
@@ -1747,7 +1747,7 @@
    * it locally. Resolves to { ok, at, reason? }. The gate stays latched
    * until the next successful unlock or setWebAuthnCredential.
    */
-  EDNAEngine.prototype.unlockWebAuthnGate = function () {
+  DatingDongEngine.prototype.unlockWebAuthnGate = function () {
     var self = this;
     this._webauthn = this._webauthn || { credential: null, assertion: null };
     var cred = this._webauthn.credential;
@@ -1832,7 +1832,7 @@
    * Observe a DOM element (usually `document`) for all interaction events.
    * Automatically binds touch, mouse, scroll, key, and gyroscope listeners.
    */
-  EDNAEngine.prototype.observe = function (target) {
+  DatingDongEngine.prototype.observe = function (target) {
     if (this._observed) return;
     this._observed = true;
     var self = this;
@@ -1885,7 +1885,7 @@
    * Stop observing. Removes all event listeners, pending timers and
    * the gyroscope permission handler. Safe to call twice.
    */
-  EDNAEngine.prototype.destroy = function () {
+  DatingDongEngine.prototype.destroy = function () {
     if (!this._observed) return;
     var keys = Object.keys(this._handlers);
     for (var i = 0; i < keys.length; i++) {
@@ -1918,7 +1918,7 @@
    * Get the current human proof result.
    * @returns {{ confidence: number, classification: string, signals: object, ... }}
    */
-  EDNAEngine.prototype.getHumanProof = function () {
+  DatingDongEngine.prototype.getHumanProof = function () {
     return this.analyze();
   };
 
@@ -1927,7 +1927,7 @@
    * @param {string} otherProfileHash
    * @returns {{ sameHuman: boolean, confidence: number }}
    */
-  EDNAEngine.prototype.compareTo = function (otherProfileHash) {
+  DatingDongEngine.prototype.compareTo = function (otherProfileHash) {
     // Future: implement semantic profile comparison
     return { sameHuman: false, confidence: 0, note: "Not yet implemented" };
   };
@@ -1937,7 +1937,7 @@
    * @param {string|HTMLElement} container - CSS selector or DOM element
    * @param {object} [opts] - Options: { size: 48, score: null (auto) }
    */
-  EDNAEngine.prototype.showSeal = function (container, opts) {
+  DatingDongEngine.prototype.showSeal = function (container, opts) {
     opts = opts || {};
     var size = opts.size || 48;
     var el =
@@ -2008,37 +2008,37 @@
   // PUBLIC CONSTRUCTOR
   // ═══════════════════════════════════════════
 
-  function EDNA() {
-    this._engine = new EDNAEngine();
+  function DatingDongSensor() {
+    this._engine = new DatingDongEngine();
     this._botCheckInterval = null;
   }
 
-  EDNA.prototype.observe = function (target) {
+  DatingDongSensor.prototype.observe = function (target) {
     this._engine.observe(target);
     return this;
   };
 
-  EDNA.prototype.destroy = function () {
+  DatingDongSensor.prototype.destroy = function () {
     this._engine.destroy();
     if (this._engine._sealInterval) { clearInterval(this._engine._sealInterval); this._engine._sealInterval = null; }
     if (this._botCheckInterval) { clearInterval(this._botCheckInterval); this._botCheckInterval = null; }
   };
 
-  EDNA.prototype.getHumanProof = function () {
+  DatingDongSensor.prototype.getHumanProof = function () {
     return this._engine.getHumanProof();
   };
 
   /**
    * Descriptive sensoric reading — observed measurements, no humanness scoring.
    */
-  EDNA.prototype.getSensoricReading = function () {
+  DatingDongSensor.prototype.getSensoricReading = function () {
     return this._engine.getSensoricReading();
   };
 
   /**
    * Temporal profile — event-rate windows, tempo trend, observed pauses.
    */
-  EDNA.prototype.getTemporalProfile = function () {
+  DatingDongSensor.prototype.getTemporalProfile = function () {
     return this._engine.getTemporalProfile();
   };
 
@@ -2047,7 +2047,7 @@
    * indicators with explicit uncertainty and stated limits.
    * Pass { since: secondsSinceSessionStart } for a delta context (v1.2).
    */
-  EDNA.prototype.getHumanContext = function (opts) {
+  DatingDongSensor.prototype.getHumanContext = function (opts) {
     return this._engine.getHumanContext(opts);
   };
 
@@ -2056,17 +2056,17 @@
    * answers; the engine compares the human's interaction in the window
    * before vs after each response. Purely on-device, descriptive.
    */
-  EDNA.prototype.markAIResponse = function (label) {
+  DatingDongSensor.prototype.markAIResponse = function (label) {
     return this._engine.markAIResponse(label);
   };
 
   /** Response impact pairs for all AI response markers (v1.2). */
-  EDNA.prototype.getResponseImpact = function (windowSec) {
+  DatingDongSensor.prototype.getResponseImpact = function (windowSec) {
     return this._engine.getResponseImpact(windowSec);
   };
 
   /** Session segments — interaction modes over time (v1.2). */
-  EDNA.prototype.getSessionSegments = function (windowSec) {
+  DatingDongSensor.prototype.getSessionSegments = function (windowSec) {
     return this._engine.getSessionSegments(windowSec);
   };
 
@@ -2078,23 +2078,23 @@
    * blocking; separate from getHumanProof scoring.
    * @returns {string} challenge id
    */
-  EDNA.prototype.startChallenge = function (opts, onComplete) {
+  DatingDongSensor.prototype.startChallenge = function (opts, onComplete) {
     return this._engine.startChallenge(opts, onComplete);
   };
 
   /** Feed a challenge event programmatically (tests, non-DOM hosts). */
-  EDNA.prototype.feedChallengeEvent = function (kind, e) {
+  DatingDongSensor.prototype.feedChallengeEvent = function (kind, e) {
     this._engine.feedChallengeEvent(kind, e);
     return this;
   };
 
   /** Result of one challenge: { id, type, status, score, reasons }. */
-  EDNA.prototype.challengeResult = function (id) {
+  DatingDongSensor.prototype.challengeResult = function (id) {
     return this._engine.challengeResult(id);
   };
 
   /** Aggregated challenge trust { challenges, completed, passed, trust }. */
-  EDNA.prototype.getChallengeTrust = function () {
+  DatingDongSensor.prototype.getChallengeTrust = function () {
     return this._engine.getChallengeTrust();
   };
 
@@ -2105,12 +2105,12 @@
    * SPKI (base64url, `spki`) or as a JWK (`publicKeyJwk`).
    * @returns {boolean} true when the credential was accepted
    */
-  EDNA.prototype.setWebAuthnCredential = function (credential) {
+  DatingDongSensor.prototype.setWebAuthnCredential = function (credential) {
     return this._engine.setWebAuthnCredential(credential);
   };
 
   /** Current state of the WebAuthn hardware gate. */
-  EDNA.prototype.getWebAuthnGate = function () {
+  DatingDongSensor.prototype.getWebAuthnGate = function () {
     return this._engine.getWebAuthnGate();
   };
 
@@ -2120,7 +2120,7 @@
    * user-verified assertion and verifies it locally. No server involved.
    * @returns {Promise<{ok: boolean, at: number|null, error?: string}>}
    */
-  EDNA.prototype.unlockWebAuthnGate = function () {
+  DatingDongSensor.prototype.unlockWebAuthnGate = function () {
     return this._engine.unlockWebAuthnGate();
   };
 
@@ -2130,7 +2130,7 @@
    * challenge is pending. The completion callback fires exactly once.
    * @returns {object|null} challenge result (like challengeResult)
    */
-  EDNA.prototype.finalizeChallenge = function () {
+  DatingDongSensor.prototype.finalizeChallenge = function () {
     var ch = this._engine._activeChallenge;
     if (ch && ch.status === "pending") this._engine._finalizeChallenge(ch);
     return ch ? this._engine.challengeResult(ch.id) : null;
@@ -2140,7 +2140,7 @@
    * Hardware attestation hook (v1.3) — store metadata after a REAL
    * attestation by the host app (WebAuthn, device integrity). Never faked.
    */
-  EDNA.prototype.setAttestation = function (a) {
+  DatingDongSensor.prototype.setAttestation = function (a) {
     this._engine.setAttestation(a);
     return this;
   };
@@ -2150,33 +2150,33 @@
    * @param {boolean} granted
    * @param {object} [scope] - e.g. { export: true, mcp: true }
    */
-  EDNA.prototype.setConsent = function (granted, scope) {
+  DatingDongSensor.prototype.setConsent = function (granted, scope) {
     this._engine.setConsent(granted, scope);
     return this;
   };
 
-  EDNA.prototype.getConsent = function () {
+  DatingDongSensor.prototype.getConsent = function () {
     return this._engine.getConsent();
   };
 
   /**
    * Export path — throws without explicit consent (scope.export).
-   * The only supported way to move EDNA data off the device.
+   * The only supported way to move sensor data off the device.
    */
-  EDNA.prototype.exportReading = function () {
+  DatingDongSensor.prototype.exportReading = function () {
     return this._engine.exportReading();
   };
 
-  EDNA.prototype.compareTo = function (hash) {
+  DatingDongSensor.prototype.compareTo = function (hash) {
     return this._engine.compareTo(hash);
   };
 
-  EDNA.prototype.showSeal = function (container, opts) {
+  DatingDongSensor.prototype.showSeal = function (container, opts) {
     this._engine.showSeal(container, opts);
     return this;
   };
 
-  EDNA.prototype.onBotDetected = function (callback) {
+  DatingDongSensor.prototype.onBotDetected = function (callback) {
     var self = this;
     this._botCheckInterval = setInterval(function () {
       var result = self._engine.analyze();
@@ -2186,7 +2186,7 @@
     }, 1000);
   };
 
-  EDNA.VERSION = "1.5.1-main.1";
+  DatingDongSensor.VERSION = "1.5.1-main.1";
 
-  return EDNA;
+  return DatingDongSensor;
 });
